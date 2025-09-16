@@ -1,0 +1,765 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ExtractionData" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="ExtractionData_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:p="http://schemas.uipath.com/workflow/activities/intelligentocr" xmlns:p1="http://schemas.uipath.com/workflow/activities/ocr" xmlns:p10="http://schemas.uipath.com/workflow/activities/document-processing-contracts/taxonomy" xmlns:p2="http://schemas.uipath.com/workflow/activities/intelligentocr/classification" xmlns:p3="http://schemas.uipath.com/workflow/activities/document-processing-contracts/dom" xmlns:p4="http://schemas.uipath.com/workflow/activities/document-processing-contracts/classification" xmlns:p5="http://schemas.uipath.com/workflow/activities/document-processing-contracts/results" xmlns:p6="http://schemas.uipath.com/workflow/activities/intelligentocr/extraction" xmlns:p7="http://schemas.uipath.com/workflow/activities/document-processing-contracts/extraction" xmlns:p8="http://schemas.uipath.com/workflow/activities/documentunderstanding-ml" xmlns:p9="http://schemas.uipath.com/workflow/activities/intelligentocr/training" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:sd2="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.Taxonomy</x:String>
+      <x:String>UiPath.IntelligentOCR.Activities.TaxonomyManagement</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.IntelligentOCR.Activities.Digitization</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.Dom</x:String>
+      <x:String>UiPath.Vision.OCR</x:String>
+      <x:String>UiPath.OCR.Contracts</x:String>
+      <x:String>UiPath.OCR.Activities</x:String>
+      <x:String>UiPath.OCR.Contracts.Activities</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.Results</x:String>
+      <x:String>UiPath.IntelligentOCR.Activities.DocumentClassification</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.Classification</x:String>
+      <x:String>UiPath.DocumentUnderstanding.ML.Activities</x:String>
+      <x:String>UiPath.DU.Shared.Utils</x:String>
+      <x:String>UiPath.IntelligentOCR.Activities.Training</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.Training</x:String>
+      <x:String>UiPath.IntelligentOCR.Activities.DataExtraction</x:String>
+      <x:String>UiPath.DocumentProcessing.Contracts.DataExtraction</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.SmartData.PositionBasedExtraction.Storage</x:String>
+      <x:String>UiPath.DU.Shared.Actions</x:String>
+      <x:String>UiPath.IntelligentOCR.Activities.ValidationStation</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.DocumentProcessing.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.DocumentUnderstanding.ML.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Vision.Core</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Core</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Contracts</AssemblyReference>
+      <AssemblyReference>UiPath.DocumentUnderstanding.ML.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>UiPath.SmartData.PositionBasedExtraction</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="ExtractionData" sap:VirtualizedContainerService.HintSize="1406.6666666666667,7341.333333333333" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:Boolean" Default="False" Name="ValidationStationError" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <Sequence sap:VirtualizedContainerService.HintSize="1406.6666666666667,7318.666666666667" sap2010:WorkflowViewState.IdRef="Sequence_2">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="p10:DocumentTaxonomy" Name="DocTaxonomy" />
+        <Variable x:TypeArguments="x:String" Name="ApiKey" />
+        <Variable x:TypeArguments="x:String" Name="InputFolder" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1372.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Opening Document Undertnding application&quot;]" />
+      <p:LoadTaxonomy DisplayName="Load Taxonomy" sap:VirtualizedContainerService.HintSize="1372.6666666666667,140" sap2010:WorkflowViewState.IdRef="LoadTaxonomy_1" Taxonomy="[DocTaxonomy]" />
+      <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="1372.6666666666667,180" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+        <ui:MultipleAssign.AssignOperations>
+          <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+              <ui:AssignOperation.To>
+                <OutArgument x:TypeArguments="x:String">[InputFolder]</OutArgument>
+              </ui:AssignOperation.To>
+              <ui:AssignOperation.Value>
+                <InArgument x:TypeArguments="x:String">C:\Users\DELL\Documents\UiPath\Document Understanding\Inputs-ExtractionData</InArgument>
+              </ui:AssignOperation.Value>
+            </ui:AssignOperation>
+            <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+              <ui:AssignOperation.To>
+                <OutArgument x:TypeArguments="x:String">[ApiKey]</OutArgument>
+              </ui:AssignOperation.To>
+              <ui:AssignOperation.Value>
+                <InArgument x:TypeArguments="x:String">isYU2ix9q+BeWhNOARqLMvp8bIQz9pMkENVuEv4sI1S0c/jXquzMYEykMGv6RME4H0E/f+PHW666PLTm1796JA==</InArgument>
+              </ui:AssignOperation.Value>
+            </ui:AssignOperation>
+          </scg:List>
+        </ui:MultipleAssign.AssignOperations>
+      </ui:MultipleAssign>
+      <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each DocumentPath" sap:VirtualizedContainerService.HintSize="1372.6666666666667,6739.333333333333" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[Directory.GetFiles(InputFolder)]">
+        <ui:ForEach.Body>
+          <ActivityAction x:TypeArguments="x:String">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="x:String" Name="DocumentPath" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="1370.6666666666667,6616.666666666667" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="x:String" Name="DocumentText" />
+                <Variable x:TypeArguments="p3:Document" Name="DocumentObejModel" />
+                <Variable x:TypeArguments="p5:ClassificationResult[]" Name="ClassificationResult" />
+                <Variable x:TypeArguments="p5:ClassificationResult[]" Name="ValidateClassificationResults" />
+                <Variable x:TypeArguments="p5:ExtractionResult" Name="ExtractionResults" />
+                <Variable x:TypeArguments="p5:ExtractionResult" Name="ValidateExtractionResults" />
+                <Variable x:TypeArguments="sd2:DataSet" Name="OutputDS" />
+              </Sequence.Variables>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1336.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_3" Level="Trace" Message="[&quot;Digitazation&quot;]" />
+              <p:DigitizeDocument ApplyOcrMigrated="True" ApplyOcrOnPdf="Auto" DegreeOfParallelism="-1" DetectCheckboxes="True" DisplayName="Digitize Document" DocumentObjectModel="[DocumentObejModel]" DocumentPath="[DocumentPath]" DocumentText="[DocumentText]" ForceApplyOCR="False" sap:VirtualizedContainerService.HintSize="1336.6666666666667,339.3333333333333" sap2010:WorkflowViewState.IdRef="DigitizeDocument_2">
+                <p:DigitizeDocument.OCREngine>
+                  <ActivityFunc x:TypeArguments="sd:Image, x:String, scg:IEnumerable(scg:KeyValuePair(sd1:Rectangle, x:String))" Argument1="{x:Reference __ReferenceID0}" Argument2="{x:Reference __ReferenceID1}">
+                    <p1:UiPathDocumentOCR Output="{x:Null}" Text="{x:Null}" UseLocalServer="{x:Null}" ApiKey="[ApiKey]" ComputeSkewAngle="False" DisplayName="UiPath Document OCR" Endpoint="https://du.uipath.com/ocr" ExtractWords="True" sap:VirtualizedContainerService.HintSize="312,25.333333333333332" sap2010:WorkflowViewState.IdRef="UiPathDocumentOCR_1" Language="auto" NoopExecution="False" Profile="None" Scale="1" Timeout="100000">
+                      <p1:UiPathDocumentOCR.Image>
+                        <InArgument x:TypeArguments="sd:Image">
+                          <DelegateArgumentValue x:TypeArguments="sd:Image" sap2010:WorkflowViewState.IdRef="DelegateArgumentValue`1_1">
+                            <DelegateInArgument x:TypeArguments="sd:Image" x:Name="__ReferenceID0" Name="Image" />
+                          </DelegateArgumentValue>
+                        </InArgument>
+                      </p1:UiPathDocumentOCR.Image>
+                      <p1:UiPathDocumentOCR.PredictionId>
+                        <InArgument x:TypeArguments="x:String">
+                          <DelegateArgumentValue x:TypeArguments="x:String" sap2010:WorkflowViewState.IdRef="DelegateArgumentValue`1_2">
+                            <DelegateInArgument x:TypeArguments="x:String" x:Name="__ReferenceID1" Name="PredictionId" />
+                          </DelegateArgumentValue>
+                        </InArgument>
+                      </p1:UiPathDocumentOCR.PredictionId>
+                    </p1:UiPathDocumentOCR>
+                  </ActivityFunc>
+                </p:DigitizeDocument.OCREngine>
+              </p:DigitizeDocument>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1336.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_4" Level="Info" Message="[&quot;Classification&quot;]" />
+              <p2:ClassifyDocumentScope sap2010:Annotation.AnnotationText="Proceed to tel apart the type of document" ClassificationResults="[ClassificationResult]" DisplayName="Classify Document Scope" DocumentObjectModel="[DocumentObejModel]" DocumentPath="[DocumentPath]" DocumentText="[DocumentText]" sap:VirtualizedContainerService.HintSize="1336.6666666666667,657.3333333333334" sap2010:WorkflowViewState.IdRef="ClassifyDocumentScope_1" Taxonomy="[DocTaxonomy]" TaxonomyConfiguration="{}{&quot;TaxonomyMappings&quot;:{&quot;UI777cc227793d4993a433fd602258d789&quot;:{&quot;DocumentTypeMappings&quot;:{&quot;Financial.Incoming.Invoice&quot;:{&quot;OriginalDocumentTypeId&quot;:&quot;Financial.Incoming.Invoice&quot;,&quot;ClassifierDocumentTypeId&quot;:null,&quot;IsDocumentTypeIdMapped&quot;:true},&quot;IRS.Forms.Form1040x&quot;:{&quot;OriginalDocumentTypeId&quot;:&quot;IRS.Forms.Form1040x&quot;,&quot;ClassifierDocumentTypeId&quot;:null,&quot;IsDocumentTypeIdMapped&quot;:true},&quot;Insurance.Reports.VehicleDamageReport&quot;:{&quot;OriginalDocumentTypeId&quot;:&quot;Insurance.Reports.VehicleDamageReport&quot;,&quot;ClassifierDocumentTypeId&quot;:null,&quot;IsDocumentTypeIdMapped&quot;:true}}}},&quot;ClassifierMinimumConfidence&quot;:{&quot;UI777cc227793d4993a433fd602258d789&quot;:&quot;0&quot;},&quot;DocumentTypesByPersistenceId&quot;:{&quot;UI777cc227793d4993a433fd602258d789&quot;:[]}}">
+                <p2:ClassifyDocumentScope.Classifiers>
+                  <p2:IntelligentKeywordClassifier LearningData="{x:Null}" TimeoutMs="{x:Null}" sap2010:Annotation.AnnotationText="The file path to .son has to be a empaty file to start" ApiKey="[ApiKey]" DisplayName="Intelligent Keyword Classifier" Endpoint="https://du.uipath.com/svc/intelligentkeywords" sap:VirtualizedContainerService.HintSize="382,260.6666666666667" sap2010:WorkflowViewState.IdRef="IntelligentKeywordClassifier_1" LearningFilePath="DocumentProcessing\taxonomy_ExtractionData.json" PerformDocumentSplitting="True" PersistenceId="UI777cc227793d4993a433fd602258d789" SendDocumentsForAlgorithmImprovements="True" UsePageNumbers="False">
+                    <p2:IntelligentKeywordClassifier.ClassifierResult>
+                      <OutArgument x:TypeArguments="p4:ClassifierResult">
+                        <DelegateArgumentReference x:TypeArguments="p4:ClassifierResult">
+                          <DelegateOutArgument x:TypeArguments="p4:ClassifierResult" Name="ClassifierResult" />
+                        </DelegateArgumentReference>
+                      </OutArgument>
+                    </p2:IntelligentKeywordClassifier.ClassifierResult>
+                    <p2:IntelligentKeywordClassifier.DocumentObjectModel>
+                      <InArgument x:TypeArguments="p3:Document">
+                        <DelegateArgumentValue x:TypeArguments="p3:Document">
+                          <DelegateInArgument x:TypeArguments="p3:Document" Name="DocumentObjectModel" />
+                        </DelegateArgumentValue>
+                      </InArgument>
+                    </p2:IntelligentKeywordClassifier.DocumentObjectModel>
+                    <p2:IntelligentKeywordClassifier.DocumentPath>
+                      <InArgument x:TypeArguments="x:String">
+                        <DelegateArgumentValue x:TypeArguments="x:String">
+                          <DelegateInArgument x:TypeArguments="x:String" Name="DocumentPath" />
+                        </DelegateArgumentValue>
+                      </InArgument>
+                    </p2:IntelligentKeywordClassifier.DocumentPath>
+                    <p2:IntelligentKeywordClassifier.DocumentText>
+                      <InArgument x:TypeArguments="x:String">
+                        <DelegateArgumentValue x:TypeArguments="x:String">
+                          <DelegateInArgument x:TypeArguments="x:String" Name="DocumentText" />
+                        </DelegateArgumentValue>
+                      </InArgument>
+                    </p2:IntelligentKeywordClassifier.DocumentText>
+                    <p2:IntelligentKeywordClassifier.DocumentTypes>
+                      <InArgument x:TypeArguments="p4:ClassifierDocumentType[]">
+                        <DelegateArgumentValue x:TypeArguments="p4:ClassifierDocumentType[]">
+                          <DelegateInArgument x:TypeArguments="p4:ClassifierDocumentType[]" Name="DocumentTypes" />
+                        </DelegateArgumentValue>
+                      </InArgument>
+                    </p2:IntelligentKeywordClassifier.DocumentTypes>
+                    <p2:IntelligentKeywordClassifier.PredictionId>
+                      <InArgument x:TypeArguments="x:String">
+                        <DelegateArgumentValue x:TypeArguments="x:String">
+                          <DelegateInArgument x:TypeArguments="x:String" Name="PredictionId" />
+                        </DelegateArgumentValue>
+                      </InArgument>
+                    </p2:IntelligentKeywordClassifier.PredictionId>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </p2:IntelligentKeywordClassifier>
+                </p2:ClassifyDocumentScope.Classifiers>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </p2:ClassifyDocumentScope>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1336.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_10" Level="Info" Message="[&quot;Extraction&quot;]" />
+              <If Condition="[ClassificationResult.Any]" DisplayName="If - Extraction" sap:VirtualizedContainerService.HintSize="1336.6666666666667,1216.6666666666667" sap2010:WorkflowViewState.IdRef="If_1">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <If.Then>
+                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="1334.6666666666667,849.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Sequence DisplayName="Sequence - Extraction" sap:VirtualizedContainerService.HintSize="1300.6666666666667,789.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ParallelForEach x:TypeArguments="p5:ClassificationResult" DisplayName="Parallel For Each" sap:VirtualizedContainerService.HintSize="1266.6666666666667,706.6666666666666" sap2010:WorkflowViewState.IdRef="ParallelForEach`1_3" Values="[ClassificationResult]">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ActivityAction x:TypeArguments="p5:ClassificationResult">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="p5:ClassificationResult" Name="ClassificationResult" />
+                          </ActivityAction.Argument>
+                          <p6:DataExtractionScope DocumentTypeId="{x:Null}" RuntimeAssetPath="{x:Null}" RuntimeTenantUrl="{x:Null}" ApplyGenerativeValidation="False" ClassificationResult="[ClassificationResult]" DisplayName="Data Extraction Scope" DocumentObjectModel="[DocumentObejModel]" DocumentPath="[DocumentPath]" DocumentText="[DocumentText]" ExtractionResult="[ExtractionResults]" FormatValuesIfPossible="True" GenerativeValidationConfidenceThreshold="99" sap:VirtualizedContainerService.HintSize="1216,533.3333333333334" sap2010:WorkflowViewState.IdRef="DataExtractionScope_2" Taxonomy="[DocTaxonomy]" TaxonomyConfiguration="{}{&quot;TaxonomyMappings&quot;:{&quot;UIc5249806b0114114b88b6b8ef17f4856&quot;:{&quot;DocumentTypeMappings&quot;:{&quot;Financial.Incoming.Invoice&quot;:{&quot;FieldMappings&quot;:{&quot;Financial.Incoming.Invoice.Items&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.Items.ItemDescription&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.ItemDescription&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.Items.Quantity&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.Quantity&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.Items.UnitPrice&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.UnitPrice&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.Items.LineTotal&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.LineTotal&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.Name&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Name&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.Date&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Date&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.InvoiceNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.InvoiceNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false}},&quot;ExtractorDocumentTypeId&quot;:null},&quot;IRS.Forms.Form1040x&quot;:{&quot;FieldMappings&quot;:{&quot;IRS.Forms.Form1040x.Return2019&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2019&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.Return2018&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2018&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.Return2017&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2017&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.Return2016&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2016&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.FirstName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FirstName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.LastName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.LastName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.SocialSecurityNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SocialSecurityNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.SpousesFirstName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesFirstName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.SpousesLastName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesLastName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.SpousesSocialSecurityNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesSocialSecurityNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.AddressLine1&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.AddressLine1&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.ApartmentNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.ApartmentNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.PhoneNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.PhoneNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.CityTownZip&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.CityTownZip&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.FilingStatusSingle&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusSingle&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingJointly&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingJointly&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingSeparately&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingSeparately&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.FilingStatusQualifyingWidower&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusQualifyingWidower&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.FilingStatusHeadOfHousehold&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusHeadOfHousehold&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.Dependents&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.Dependents.FirstLastName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.FirstLastName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.Dependents.SocialSecurityNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.SocialSecurityNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.Dependents.RelationshipToYou&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.RelationshipToYou&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.Dependents.ChildTaxCredit&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.ChildTaxCredit&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.Dependents.CreditForOtherDependents&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.CreditForOtherDependents&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.Signature&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Signature&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;IRS.Forms.Form1040x.Date&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Date&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true}},&quot;ExtractorDocumentTypeId&quot;:null},&quot;Insurance.Reports.VehicleDamageReport&quot;:{&quot;FieldMappings&quot;:{&quot;Insurance.Reports.VehicleDamageReport.RegistrationNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.RegistrationNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Insurance.Reports.VehicleDamageReport.InspectorName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.InspectorName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Insurance.Reports.VehicleDamageReport.VehicleLicenseNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.VehicleLicenseNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Insurance.Reports.VehicleDamageReport.DrivingLicenseNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.DrivingLicenseNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Insurance.Reports.VehicleDamageReport.CostOfDamage&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.CostOfDamage&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false}},&quot;ExtractorDocumentTypeId&quot;:null}}},&quot;UIb54bd02e85f84340b92854ba7a7339bc&quot;:{&quot;DocumentTypeMappings&quot;:{&quot;Financial.Incoming.Invoice&quot;:{&quot;FieldMappings&quot;:{&quot;Financial.Incoming.Invoice.Items&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.Items.ItemDescription&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.ItemDescription&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.Items.Quantity&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.Quantity&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.Items.UnitPrice&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.UnitPrice&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.Items.LineTotal&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.LineTotal&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.Name&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Name&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.Date&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Date&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Financial.Incoming.Invoice.InvoiceNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.InvoiceNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false}},&quot;ExtractorDocumentTypeId&quot;:null},&quot;IRS.Forms.Form1040x&quot;:{&quot;FieldMappings&quot;:{&quot;IRS.Forms.Form1040x.Return2019&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2019&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Return2018&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2018&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Return2017&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2017&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Return2016&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2016&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FirstName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FirstName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.LastName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.LastName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.SocialSecurityNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SocialSecurityNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.SpousesFirstName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesFirstName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.SpousesLastName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesLastName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.SpousesSocialSecurityNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesSocialSecurityNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.AddressLine1&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.AddressLine1&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.ApartmentNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.ApartmentNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.PhoneNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.PhoneNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.CityTownZip&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.CityTownZip&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusSingle&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusSingle&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingJointly&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingJointly&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingSeparately&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingSeparately&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusQualifyingWidower&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusQualifyingWidower&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusHeadOfHousehold&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusHeadOfHousehold&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.FirstLastName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.FirstLastName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.SocialSecurityNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.SocialSecurityNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.RelationshipToYou&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.RelationshipToYou&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.ChildTaxCredit&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.ChildTaxCredit&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.CreditForOtherDependents&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.CreditForOtherDependents&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Signature&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Signature&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Date&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Date&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false}},&quot;ExtractorDocumentTypeId&quot;:null},&quot;Insurance.Reports.VehicleDamageReport&quot;:{&quot;FieldMappings&quot;:{&quot;Insurance.Reports.VehicleDamageReport.RegistrationNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.RegistrationNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Insurance.Reports.VehicleDamageReport.InspectorName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.InspectorName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Insurance.Reports.VehicleDamageReport.VehicleLicenseNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.VehicleLicenseNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Insurance.Reports.VehicleDamageReport.DrivingLicenseNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.DrivingLicenseNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Insurance.Reports.VehicleDamageReport.CostOfDamage&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.CostOfDamage&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true}},&quot;ExtractorDocumentTypeId&quot;:null}}},&quot;UI887e38706164461ca302e5168a5c4673&quot;:{&quot;DocumentTypeMappings&quot;:{&quot;Financial.Incoming.Invoice&quot;:{&quot;FieldMappings&quot;:{&quot;Financial.Incoming.Invoice.Items&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.Items.ItemDescription&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.ItemDescription&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.Items.Quantity&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.Quantity&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.Items.UnitPrice&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.UnitPrice&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.Items.LineTotal&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.LineTotal&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.Name&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Name&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.Date&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Date&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.InvoiceNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.InvoiceNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true}},&quot;ExtractorDocumentTypeId&quot;:null},&quot;IRS.Forms.Form1040x&quot;:{&quot;FieldMappings&quot;:{&quot;IRS.Forms.Form1040x.Return2019&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2019&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Return2018&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2018&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Return2017&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2017&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Return2016&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2016&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FirstName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FirstName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.LastName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.LastName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.SocialSecurityNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SocialSecurityNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.SpousesFirstName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesFirstName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.SpousesLastName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesLastName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.SpousesSocialSecurityNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesSocialSecurityNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.AddressLine1&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.AddressLine1&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.ApartmentNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.ApartmentNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.PhoneNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.PhoneNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.CityTownZip&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.CityTownZip&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusSingle&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusSingle&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingJointly&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingJointly&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingSeparately&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingSeparately&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusQualifyingWidower&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusQualifyingWidower&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusHeadOfHousehold&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusHeadOfHousehold&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.FirstLastName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.FirstLastName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.SocialSecurityNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.SocialSecurityNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.RelationshipToYou&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.RelationshipToYou&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.ChildTaxCredit&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.ChildTaxCredit&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.CreditForOtherDependents&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.CreditForOtherDependents&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Signature&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Signature&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Date&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Date&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false}},&quot;ExtractorDocumentTypeId&quot;:null},&quot;Insurance.Reports.VehicleDamageReport&quot;:{&quot;FieldMappings&quot;:{&quot;Insurance.Reports.VehicleDamageReport.RegistrationNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.RegistrationNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Insurance.Reports.VehicleDamageReport.InspectorName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.InspectorName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Insurance.Reports.VehicleDamageReport.VehicleLicenseNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.VehicleLicenseNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Insurance.Reports.VehicleDamageReport.DrivingLicenseNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.DrivingLicenseNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Insurance.Reports.VehicleDamageReport.CostOfDamage&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.CostOfDamage&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false}},&quot;ExtractorDocumentTypeId&quot;:null}}}},&quot;ExtractorMinimumConfidence&quot;:{&quot;UIc5249806b0114114b88b6b8ef17f4856&quot;:&quot;0&quot;,&quot;UIb54bd02e85f84340b92854ba7a7339bc&quot;:&quot;0&quot;,&quot;UI887e38706164461ca302e5168a5c4673&quot;:&quot;0&quot;},&quot;ExtractorsAliases&quot;:{},&quot;DocumentTypeOptionsByExtractor&quot;:{&quot;UI887e38706164461ca302e5168a5c4673&quot;:[]}}">
+                            <p6:DataExtractionScope.AvailableAssetPaths>
+                              <x:Array Type="x:String">
+                                <x:String>REFUiDemo/UiDemo_CredentialName</x:String>
+                              </x:Array>
+                            </p6:DataExtractionScope.AvailableAssetPaths>
+                            <p6:DataExtractionScope.Extractors>
+                              <p6:FormExtractor SerializedSignatureFields="{x:Null}" ApiKey="[ApiKey]" DisplayName="Form Extractor" Endpoint="https://du.uipath.com/svc/formextractor" sap:VirtualizedContainerService.HintSize="382,199.33333333333334" sap2010:WorkflowViewState.IdRef="FormExtractor_3" MinOverlapPercentage="65" PersistenceId="UIc5249806b0114114b88b6b8ef17f4856" SendDocumentsForAlgorithmImprovements="True" SerializedSettings="{}{&quot;DocTypeSettings&quot;:[{&quot;DocumentTypeId&quot;:&quot;Financial.Incoming.Invoice&quot;,&quot;SignatureFields&quot;:[],&quot;HandwritingFields&quot;:[],&quot;BooleanSynonymsForYes&quot;:[],&quot;BooleanSynonymsForNo&quot;:[],&quot;CaseSensitiveSynonyms&quot;:false},{&quot;DocumentTypeId&quot;:&quot;IRS.Forms.Form1040x&quot;,&quot;SignatureFields&quot;:[{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Signature&quot;}],&quot;HandwritingFields&quot;:[],&quot;BooleanSynonymsForYes&quot;:[],&quot;BooleanSynonymsForNo&quot;:[],&quot;CaseSensitiveSynonyms&quot;:false},{&quot;DocumentTypeId&quot;:&quot;Insurance.Reports.VehicleDamageReport&quot;,&quot;SignatureFields&quot;:[],&quot;HandwritingFields&quot;:[],&quot;BooleanSynonymsForYes&quot;:[],&quot;BooleanSynonymsForNo&quot;:[],&quot;CaseSensitiveSynonyms&quot;:false}]}" SerializedTemplates="[{&quot;DocumentTypeId&quot;:&quot;IRS.Forms.Form1040x&quot;,&quot;FormId&quot;:&quot;c0ce7496&quot;,&quot;FormName&quot;:&quot;Form1040x&quot;,&quot;OriginalFileExtension&quot;:&quot;pdf&quot;,&quot;Pages&quot;:[{&quot;Page&quot;:0,&quot;Size&quot;:[0.0,0.0,611.0,791.0],&quot;SkewAngle&quot;:0.0,&quot;Evidence&quot;:[{&quot;Text&quot;:&quot;OMB&quot;,&quot;Box&quot;:[48.89,500.31,16.21,8.16]},{&quot;Text&quot;:&quot;1545-0074&quot;,&quot;Box&quot;:[48.89,531.43,33.86,8.16]},{&quot;Text&quot;:&quot;2019&quot;,&quot;Box&quot;:[74.1,191.0,17.79,9.33]},{&quot;Text&quot;:&quot;2018&quot;,&quot;Box&quot;:[74.1,236.2,17.79,9.33]},{&quot;Text&quot;:&quot;first&quot;,&quot;Box&quot;:[97.74,52.72,11.66,8.16]}],&quot;Fields&quot;:[{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.Return2019&quot;,&quot;Box&quot;:[75.417,172.9072,15.6352,8.2775]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.Return2018&quot;,&quot;Box&quot;:[74.4972,215.2142,17.4747,10.1169]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.Return2017&quot;,&quot;Box&quot;:[73.5775,262.1199,11.0366,11.0366]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.Return2016&quot;,&quot;Box&quot;:[74.4972,301.6678,17.4747,11.0366]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.FirstName&quot;,&quot;Box&quot;:[109.4466,39.5479,229.01,11.0366]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.LastName&quot;,&quot;Box&quot;:[105.9975,277.8649,157.482,12.8711]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.SocialSecurityNumber&quot;,&quot;Box&quot;:[106.7546,454.2751,100.6976,12.114]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.SpousesFirstName&quot;,&quot;Box&quot;:[132.4969,37.8563,233.9517,9.8426]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.SpousesLastName&quot;,&quot;Box&quot;:[130.9827,277.8649,162.0248,12.114]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.SpousesSocialSecurityNumber&quot;,&quot;Box&quot;:[126.4399,449.7323,124.9257,15.1425]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.AddressLine1&quot;,&quot;Box&quot;:[155.2107,38.6134,268.7794,12.114]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.ApartmentNumber&quot;,&quot;Box&quot;:[155.2107,383.8625,60.57,12.114]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.PhoneNumber&quot;,&quot;Box&quot;:[153.6964,450.4895,122.6543,12.8711]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.CityTownZip&quot;,&quot;Box&quot;:[177.9244,35.5849,539.0731,12.8711]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.FilingStatusSingle&quot;,&quot;Box&quot;:[253.6369,31.7993,12.8711,9.0855]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingJointly&quot;,&quot;Box&quot;:[249.8513,79.4981,16.6568,16.6568]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingSeparately&quot;,&quot;Box&quot;:[251.3656,179.4387,19.6853,15.8996]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.FilingStatusQualifyingWidower&quot;,&quot;Box&quot;:[249.8513,321.7782,21.1995,13.6283]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.FilingStatusHeadOfHousehold&quot;,&quot;Box&quot;:[251.3656,452.0037,18.171,15.1425]}],&quot;Tables&quot;:[]},{&quot;Page&quot;:1,&quot;Size&quot;:[0.0,0.0,611.0,791.0],&quot;SkewAngle&quot;:0.0,&quot;Evidence&quot;:[{&quot;Text&quot;:&quot;Exemptions&quot;,&quot;Box&quot;:[47.39,86.0,56.27,11.93]},{&quot;Text&quot;:&quot;Dependents&quot;,&quot;Box&quot;:[47.39,165.61,57.6,11.93]},{&quot;Text&quot;:&quot;Page&quot;,&quot;Box&quot;:[37.48,552.42,16.07,8.16]},{&quot;Text&quot;:&quot;2&quot;,&quot;Box&quot;:[34.39,570.44,5.56,11.93]},{&quot;Text&quot;:&quot;Sign&quot;,&quot;Box&quot;:[610.89,36.0,21.11,11.93]},{&quot;Text&quot;:&quot;signature&quot;,&quot;Box&quot;:[636.34,54.72,28.91,8.16]}],&quot;Fields&quot;:[{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.Signature&quot;,&quot;Box&quot;:[623.114,46.1846,192.3098,10.5998]},{&quot;Field&quot;:&quot;IRS.Forms.Form1040x.Date&quot;,&quot;Box&quot;:[621.5998,244.5514,56.7844,12.114]}],&quot;Tables&quot;:[{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents&quot;,&quot;Headers&quot;:[{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.FirstLastName&quot;,&quot;Box&quot;:[317.2354,61.3271,139.311,16.6568]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.SocialSecurityNumber&quot;,&quot;Box&quot;:[305.1214,246.0657,53.7559,34.0706]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.RelationshipToYou&quot;,&quot;Box&quot;:[305.8786,333.1351,46.1846,26.4994]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.ChildTaxCredit&quot;,&quot;Box&quot;:[314.2069,391.4337,62.0843,15.8996]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.CreditForOtherDependents&quot;,&quot;Box&quot;:[313.4498,464.1177,106.7546,10.5998]}],&quot;Cells&quot;:[{&quot;Row&quot;:0,&quot;Column&quot;:0,&quot;Box&quot;:[337.6778,32.5564,186.2528,43.9133]},{&quot;Row&quot;:0,&quot;Column&quot;:1,&quot;Box&quot;:[337.6778,224.109,82.5266,43.9133]},{&quot;Row&quot;:0,&quot;Column&quot;:2,&quot;Box&quot;:[337.6778,311.9356,72.684,46.9418]},{&quot;Row&quot;:0,&quot;Column&quot;:3,&quot;Box&quot;:[336.9207,402.0335,49.9703,49.9703]},{&quot;Row&quot;:0,&quot;Column&quot;:4,&quot;Box&quot;:[336.9207,506.5167,27.2565,49.9703]}]}]}],&quot;AnchorBasedConfiguration&quot;:{&quot;AnchorBasedFieldConfiguration&quot;:[{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Return2019&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-3.8096,-9.8566,20.4424,11.3569],&quot;Target&quot;:{&quot;Text&quot;:&quot;2019&quot;,&quot;Area&quot;:[74.1,191.0,17.79,9.33]},&quot;Anchors&quot;:[]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Return2018&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-6.081,3.2421,7.5713,9.0855],&quot;Target&quot;:{&quot;Text&quot;:&quot;2018&quot;,&quot;Area&quot;:[74.1,236.2,17.79,9.33]},&quot;Anchors&quot;:[]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Return2017&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-7.5952,-10.7014,22.7138,10.5998],&quot;Target&quot;:{&quot;Text&quot;:&quot;2017&quot;,&quot;Area&quot;:[74.1,277.4,17.79,9.33]},&quot;Anchors&quot;:[]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Return2016&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-3.8096,-11.5024,22.7138,13.6283],&quot;Target&quot;:{&quot;Text&quot;:&quot;2016&quot;,&quot;Area&quot;:[74.1,320.6,17.79,9.33]},&quot;Anchors&quot;:[]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.FirstName&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-4.908,-7.8226,35.5849,12.8711],&quot;Target&quot;:{&quot;Text&quot;:&quot;first&quot;,&quot;Area&quot;:[97.74,52.72,11.66,8.16]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;name&quot;,&quot;Area&quot;:[97.74,66.33,17.38,8.16]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.LastName&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-4.908,-9.4436,36.342,9.8426],&quot;Target&quot;:{&quot;Text&quot;:&quot;Last&quot;,&quot;Area&quot;:[97.74,277.6,13.36,8.16]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;name&quot;,&quot;Area&quot;:[97.74,292.9,17.38,8.16]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.SocialSecurityNumber&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-4.0759,-10.8638,78.741,9.0855],&quot;Target&quot;:{&quot;Text&quot;:&quot;social&quot;,&quot;Area&quot;:[97.57,468.17,19.68,8.35]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;security&quot;,&quot;Area&quot;:[97.57,489.8,26.57,8.35]},{&quot;Text&quot;:&quot;number&quot;,&quot;Area&quot;:[97.57,518.31,25.66,8.35]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesFirstName&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-5.4271,-15.4511,64.3556,11.3569],&quot;Target&quot;:{&quot;Text&quot;:&quot;spouse's&quot;,&quot;Area&quot;:[121.73,79.3,28.27,8.16]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;first&quot;,&quot;Area&quot;:[121.73,109.51,11.66,8.16]},{&quot;Text&quot;:&quot;name&quot;,&quot;Area&quot;:[121.73,123.12,17.38,8.16]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesLastName&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-3.1557,-6.4151,34.0706,6.8141],&quot;Target&quot;:{&quot;Text&quot;:&quot;Last&quot;,&quot;Area&quot;:[121.73,277.6,13.36,8.16]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;name&quot;,&quot;Area&quot;:[121.73,292.9,17.38,8.16]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesSocialSecurityNumber&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-3.8479,-16.0327,109.7831,9.0855],&quot;Target&quot;:{&quot;Text&quot;:&quot;Spouse's&quot;,&quot;Area&quot;:[121.57,450.4,30.73,8.35]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;social&quot;,&quot;Area&quot;:[121.57,483.08,19.68,8.35]},{&quot;Text&quot;:&quot;security&quot;,&quot;Area&quot;:[121.57,504.71,26.57,8.35]},{&quot;Text&quot;:&quot;number&quot;,&quot;Area&quot;:[121.57,533.22,25.66,8.35]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.AddressLine1&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-5.1991,-12.1451,71.1698,7.5713],&quot;Target&quot;:{&quot;Text&quot;:&quot;Current&quot;,&quot;Area&quot;:[145.73,36.0,23.46,8.16]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;home&quot;,&quot;Area&quot;:[145.73,61.41,17.64,8.16]},{&quot;Text&quot;:&quot;address&quot;,&quot;Area&quot;:[145.73,81.0,25.15,8.16]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.ApartmentNumber&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-5.1991,-8.1575,25.7423,12.114],&quot;Target&quot;:{&quot;Text&quot;:&quot;Apt.&quot;,&quot;Area&quot;:[145.73,385.6,12.84,8.16]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;no.&quot;,&quot;Area&quot;:[145.73,400.38,9.86,8.16]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.PhoneNumber&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-5.1991,-28.7569,67.3841,11.3569],&quot;Target&quot;:{&quot;Text&quot;:&quot;phone&quot;,&quot;Area&quot;:[145.73,467.12,19.71,8.16]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;number&quot;,&quot;Area&quot;:[145.73,488.78,24.0,8.16]},{&quot;Text&quot;:&quot;Your&quot;,&quot;Area&quot;:[145.73,450.4,14.78,8.16]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.CityTownZip&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-8.7667,-11.3307,147.6394,16.6568],&quot;Target&quot;:{&quot;Text&quot;:&quot;City&quot;,&quot;Area&quot;:[169.74,36.0,14.26,8.16]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;town&quot;,&quot;Area&quot;:[169.74,52.21,15.42,8.16]},{&quot;Text&quot;:&quot;ZIP&quot;,&quot;Area&quot;:[169.74,147.88,10.63,8.16]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusSingle&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-3.7109,-10.9519,22.7138,8.3284],&quot;Target&quot;:{&quot;Text&quot;:&quot;Single&quot;,&quot;Area&quot;:[252.86,48.0,24.33,10.49]},&quot;Anchors&quot;:[]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingJointly&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-5.2252,-13.8616,75.7125,15.1425],&quot;Target&quot;:{&quot;Text&quot;:&quot;Married&quot;,&quot;Area&quot;:[252.86,98.4,29.29,10.49]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;filing&quot;,&quot;Area&quot;:[252.86,130.07,17.89,10.49]},{&quot;Text&quot;:&quot;jointly&quot;,&quot;Area&quot;:[252.86,150.33,22.32,10.49]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingSeparately&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-5.9823,-14.9582,118.8686,13.6283],&quot;Target&quot;:{&quot;Text&quot;:&quot;Married&quot;,&quot;Area&quot;:[252.86,198.37,29.91,10.49]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;filing&quot;,&quot;Area&quot;:[252.86,230.71,18.26,10.49]},{&quot;Text&quot;:&quot;separately&quot;,&quot;Area&quot;:[252.86,251.4,40.25,10.49]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusQualifyingWidower&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-2.1967,-18.3309,101.4548,6.8141],&quot;Target&quot;:{&quot;Text&quot;:&quot;Qualifying&quot;,&quot;Area&quot;:[252.86,343.78,39.6,10.49]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;widow(er)&quot;,&quot;Area&quot;:[252.86,385.86,38.25,10.49]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusHeadOfHousehold&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:0,&quot;Offset&quot;:[-5.2252,-11.1039,76.4696,15.1425],&quot;Target&quot;:{&quot;Text&quot;:&quot;Head&quot;,&quot;Area&quot;:[252.86,472.8,21.5,10.49]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;household&quot;,&quot;Area&quot;:[252.86,507.13,42.01,10.49]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Signature&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:1,&quot;Offset&quot;:[-0.6492,-8.2909,49.2131,3.0285],&quot;Target&quot;:{&quot;Text&quot;:&quot;Your&quot;,&quot;Area&quot;:[636.34,38.0,14.78,8.16]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;signature&quot;,&quot;Area&quot;:[636.34,54.72,28.91,8.16]}]},{&quot;PageIndexAtDesignTime&quot;:1,&quot;Offset&quot;:[-7.4894,-10.7821,29.5279,18.171],&quot;Target&quot;:{&quot;Text&quot;:&quot;Page&quot;,&quot;Area&quot;:[37.48,552.42,16.07,8.16]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;2&quot;,&quot;Area&quot;:[34.39,570.44,5.56,11.93]}]}]},{&quot;FieldId&quot;:&quot;IRS.Forms.Form1040x.Date&quot;,&quot;FieldDescriptors&quot;:[{&quot;PageIndexAtDesignTime&quot;:1,&quot;Offset&quot;:[-0.6492,-12.6021,20.4424,3.0285],&quot;Target&quot;:{&quot;Text&quot;:&quot;Date&quot;,&quot;Area&quot;:[636.34,246.8,14.65,8.16]},&quot;Anchors&quot;:[]},{&quot;PageIndexAtDesignTime&quot;:1,&quot;Offset&quot;:[-7.4894,-10.7821,29.5279,18.171],&quot;Target&quot;:{&quot;Text&quot;:&quot;Page&quot;,&quot;Area&quot;:[37.48,552.42,16.07,8.16]},&quot;Anchors&quot;:[{&quot;Text&quot;:&quot;2&quot;,&quot;Area&quot;:[34.39,570.44,5.56,11.93]}]}]}]}}]" Timeout="100000">
+                                <p6:FormExtractor.DocumentBounds>
+                                  <InArgument x:TypeArguments="p5:ResultsDocumentBounds">
+                                    <DelegateArgumentValue x:TypeArguments="p5:ResultsDocumentBounds">
+                                      <DelegateInArgument x:TypeArguments="p5:ResultsDocumentBounds" Name="DocumentBounds" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p6:FormExtractor.DocumentBounds>
+                                <p6:FormExtractor.DocumentObjectModel>
+                                  <InArgument x:TypeArguments="p3:Document">
+                                    <DelegateArgumentValue x:TypeArguments="p3:Document">
+                                      <DelegateInArgument x:TypeArguments="p3:Document" Name="DocumentObjectModel" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p6:FormExtractor.DocumentObjectModel>
+                                <p6:FormExtractor.DocumentPath>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <DelegateArgumentValue x:TypeArguments="x:String">
+                                      <DelegateInArgument x:TypeArguments="x:String" Name="DocumentPath" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p6:FormExtractor.DocumentPath>
+                                <p6:FormExtractor.DocumentText>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <DelegateArgumentValue x:TypeArguments="x:String">
+                                      <DelegateInArgument x:TypeArguments="x:String" Name="DocumentText" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p6:FormExtractor.DocumentText>
+                                <p6:FormExtractor.ExtractorDocumentType>
+                                  <InArgument x:TypeArguments="p7:ExtractorDocumentType">
+                                    <DelegateArgumentValue x:TypeArguments="p7:ExtractorDocumentType">
+                                      <DelegateInArgument x:TypeArguments="p7:ExtractorDocumentType" Name="ExtractorDocumentType" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p6:FormExtractor.ExtractorDocumentType>
+                                <p6:FormExtractor.ExtractorResult>
+                                  <OutArgument x:TypeArguments="p7:ExtractorResult">
+                                    <DelegateArgumentReference x:TypeArguments="p7:ExtractorResult">
+                                      <DelegateOutArgument x:TypeArguments="p7:ExtractorResult" Name="ExtractorResult" />
+                                    </DelegateArgumentReference>
+                                  </OutArgument>
+                                </p6:FormExtractor.ExtractorResult>
+                                <p6:FormExtractor.PredictionId>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <DelegateArgumentValue x:TypeArguments="x:String">
+                                      <DelegateInArgument x:TypeArguments="x:String" Name="PredictionId" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p6:FormExtractor.PredictionId>
+                              </p6:FormExtractor>
+                              <p6:RegexBasedExtractor Configuration="[&quot;[{&quot;&quot;DocumentTypeId&quot;&quot;:&quot;&quot;Insurance.Reports.VehicleDamageReport&quot;&quot;,&quot;&quot;FieldConfiguration&quot;&quot;:[{&quot;&quot;FieldId&quot;&quot;:&quot;&quot;Insurance.Reports.VehicleDamageReport.RegistrationNumber&quot;&quot;,&quot;&quot;Expression&quot;&quot;:&quot;&quot;Registration\\s+Number:\\s*[0-9]+-[0-9]+&quot;&quot;,&quot;&quot;Options&quot;&quot;:1,&quot;&quot;Model&quot;&quot;:null},{&quot;&quot;FieldId&quot;&quot;:&quot;&quot;Insurance.Reports.VehicleDamageReport.InspectorName&quot;&quot;,&quot;&quot;Expression&quot;&quot;:&quot;&quot;Report\\s+prepared\\s+by:\\s*([A-Za-z]+( [A-Za-z]+)+)&quot;&quot;,&quot;&quot;Options&quot;&quot;:1,&quot;&quot;Model&quot;&quot;:null},{&quot;&quot;FieldId&quot;&quot;:&quot;&quot;Insurance.Reports.VehicleDamageReport.VehicleLicenseNumber&quot;&quot;,&quot;&quot;Expression&quot;&quot;:&quot;&quot;Vehicle\\s+License\\s+Number:\\s*([A-Za-z0-9]+( [A-Za-z0-9]+)+)&quot;&quot;,&quot;&quot;Options&quot;&quot;:1,&quot;&quot;Model&quot;&quot;:null},{&quot;&quot;FieldId&quot;&quot;:&quot;&quot;Insurance.Reports.VehicleDamageReport.DrivingLicenseNumber&quot;&quot;,&quot;&quot;Expression&quot;&quot;:&quot;&quot;Driving\\s+License\\s+Number:\\s*(?&lt;dlicense&gt;.+7?)\\s*(brief|nature)&quot;&quot;,&quot;&quot;Options&quot;&quot;:5,&quot;&quot;Model&quot;&quot;:null},{&quot;&quot;FieldId&quot;&quot;:&quot;&quot;Insurance.Reports.VehicleDamageReport.CostOfDamage&quot;&quot;,&quot;&quot;Expression&quot;&quot;:&quot;&quot;Cost\\s+of\\s+Damage:\\s*[$€£][0-9]+&quot;&quot;,&quot;&quot;Options&quot;&quot;:1,&quot;&quot;Model&quot;&quot;:null}]}]&quot;]" DisplayName="Regex Based Extractor" sap:VirtualizedContainerService.HintSize="382,199.33333333333334" sap2010:WorkflowViewState.IdRef="RegexBasedExtractor_2" PersistenceId="UIb54bd02e85f84340b92854ba7a7339bc" Timeout="2000" UseVisualAlignment="True">
+                                <p6:RegexBasedExtractor.DocumentBounds>
+                                  <InArgument x:TypeArguments="p5:ResultsDocumentBounds">
+                                    <DelegateArgumentValue x:TypeArguments="p5:ResultsDocumentBounds">
+                                      <DelegateInArgument x:TypeArguments="p5:ResultsDocumentBounds" Name="DocumentBounds" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p6:RegexBasedExtractor.DocumentBounds>
+                                <p6:RegexBasedExtractor.DocumentObjectModel>
+                                  <InArgument x:TypeArguments="p3:Document">
+                                    <DelegateArgumentValue x:TypeArguments="p3:Document">
+                                      <DelegateInArgument x:TypeArguments="p3:Document" Name="DocumentObjectModel" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p6:RegexBasedExtractor.DocumentObjectModel>
+                                <p6:RegexBasedExtractor.DocumentPath>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <DelegateArgumentValue x:TypeArguments="x:String">
+                                      <DelegateInArgument x:TypeArguments="x:String" Name="DocumentPath" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p6:RegexBasedExtractor.DocumentPath>
+                                <p6:RegexBasedExtractor.DocumentText>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <DelegateArgumentValue x:TypeArguments="x:String">
+                                      <DelegateInArgument x:TypeArguments="x:String" Name="DocumentText" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p6:RegexBasedExtractor.DocumentText>
+                                <p6:RegexBasedExtractor.ExtractorDocumentType>
+                                  <InArgument x:TypeArguments="p7:ExtractorDocumentType">
+                                    <DelegateArgumentValue x:TypeArguments="p7:ExtractorDocumentType">
+                                      <DelegateInArgument x:TypeArguments="p7:ExtractorDocumentType" Name="ExtractorDocumentType" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p6:RegexBasedExtractor.ExtractorDocumentType>
+                                <p6:RegexBasedExtractor.ExtractorResult>
+                                  <OutArgument x:TypeArguments="p7:ExtractorResult">
+                                    <DelegateArgumentReference x:TypeArguments="p7:ExtractorResult">
+                                      <DelegateOutArgument x:TypeArguments="p7:ExtractorResult" Name="ExtractorResult" />
+                                    </DelegateArgumentReference>
+                                  </OutArgument>
+                                </p6:RegexBasedExtractor.ExtractorResult>
+                                <p6:RegexBasedExtractor.PredictionId>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <DelegateArgumentValue x:TypeArguments="x:String">
+                                      <DelegateInArgument x:TypeArguments="x:String" Name="PredictionId" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p6:RegexBasedExtractor.PredictionId>
+                              </p6:RegexBasedExtractor>
+                              <p8:MachineLearningExtractor AvailableMLSkills="{x:Null}" Configuration="{x:Null}" SelectedMLSkill="{x:Null}" ApiKey="[ApiKey]" DisplayName="Machine Learning Extractor" Endpoint="https://du.uipath.com/ie/invoices" sap:VirtualizedContainerService.HintSize="382,199.33333333333334" sap2010:WorkflowViewState.IdRef="MachineLearningExtractor_1" PersistenceId="UI887e38706164461ca302e5168a5c4673" RetryOnFailure="True" Timeout="100000" UseServerSideOCR="False">
+                                <p8:MachineLearningExtractor.DocumentBounds>
+                                  <InArgument x:TypeArguments="p5:ResultsDocumentBounds">
+                                    <DelegateArgumentValue x:TypeArguments="p5:ResultsDocumentBounds">
+                                      <DelegateInArgument x:TypeArguments="p5:ResultsDocumentBounds" Name="DocumentBounds" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p8:MachineLearningExtractor.DocumentBounds>
+                                <p8:MachineLearningExtractor.DocumentObjectModel>
+                                  <InArgument x:TypeArguments="p3:Document">
+                                    <DelegateArgumentValue x:TypeArguments="p3:Document">
+                                      <DelegateInArgument x:TypeArguments="p3:Document" Name="DocumentObjectModel" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p8:MachineLearningExtractor.DocumentObjectModel>
+                                <p8:MachineLearningExtractor.DocumentPath>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <DelegateArgumentValue x:TypeArguments="x:String">
+                                      <DelegateInArgument x:TypeArguments="x:String" Name="DocumentPath" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p8:MachineLearningExtractor.DocumentPath>
+                                <p8:MachineLearningExtractor.DocumentText>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <DelegateArgumentValue x:TypeArguments="x:String">
+                                      <DelegateInArgument x:TypeArguments="x:String" Name="DocumentText" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p8:MachineLearningExtractor.DocumentText>
+                                <p8:MachineLearningExtractor.ExtractorDocumentType>
+                                  <InArgument x:TypeArguments="p7:ExtractorDocumentType">
+                                    <DelegateArgumentValue x:TypeArguments="p7:ExtractorDocumentType">
+                                      <DelegateInArgument x:TypeArguments="p7:ExtractorDocumentType" Name="ExtractorDocumentType" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p8:MachineLearningExtractor.ExtractorDocumentType>
+                                <p8:MachineLearningExtractor.ExtractorResult>
+                                  <OutArgument x:TypeArguments="p7:ExtractorResult">
+                                    <DelegateArgumentReference x:TypeArguments="p7:ExtractorResult">
+                                      <DelegateOutArgument x:TypeArguments="p7:ExtractorResult" Name="ExtractorResult" />
+                                    </DelegateArgumentReference>
+                                  </OutArgument>
+                                </p8:MachineLearningExtractor.ExtractorResult>
+                                <p8:MachineLearningExtractor.PredictionId>
+                                  <InArgument x:TypeArguments="x:String">
+                                    <DelegateArgumentValue x:TypeArguments="x:String">
+                                      <DelegateInArgument x:TypeArguments="x:String" Name="PredictionId" />
+                                    </DelegateArgumentValue>
+                                  </InArgument>
+                                </p8:MachineLearningExtractor.PredictionId>
+                              </p8:MachineLearningExtractor>
+                            </p6:DataExtractionScope.Extractors>
+                          </p6:DataExtractionScope>
+                        </ActivityAction>
+                      </ParallelForEach>
+                    </Sequence>
+                  </Sequence>
+                </If.Then>
+                <If.Else>
+                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="1334.6666666666667,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1300.6666666666667,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_11" Level="Info" Message="[&quot;Classification of document has failed&quot; + DocumentPath]" />
+                  </Sequence>
+                </If.Else>
+              </If>
+              <TryCatch DisplayName="Try Catch - Present Validation Station" sap:VirtualizedContainerService.HintSize="1336.6666666666667,1212" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <TryCatch.Try>
+                  <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="484,662" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Sequence DisplayName="Sequence - Validation step" sap:VirtualizedContainerService.HintSize="450,602" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,57.333333333333336" sap2010:WorkflowViewState.IdRef="LogMessage_13" Level="Info" Message="[&quot;Validate the extraction results&quot;]">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </ui:LogMessage>
+                      <p:PresentValidationStation FieldsValidationConfidence="{x:Null}" AutomaticExtractionResults="[ExtractionResults]" DisplayMode="Classic" DisplayName="Present Validation Station" DocumentObjectModel="[DocumentObejModel]" DocumentPath="[DocumentPath]" DocumentText="[DocumentText]" EnableRTLControls="False" sap:VirtualizedContainerService.HintSize="416,414" sap2010:WorkflowViewState.IdRef="PresentValidationStation_3" ShowOnlyRelevantPageRange="True" Taxonomy="[DocTaxonomy]" ValidatedExtractionResults="[ValidateExtractionResults]">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </p:PresentValidationStation>
+                      <p9:TrainExtractorsScope DisplayName="Train Extractors Scope" DocumentObjectModel="[DocumentObejModel]" DocumentPath="[DocumentPath]" DocumentText="[DocumentText]" sap:VirtualizedContainerService.HintSize="416,48" HumanValidatedData="[ValidateExtractionResults]" sap2010:WorkflowViewState.IdRef="TrainExtractorsScope_4" TaxonomyConfiguration="{}{&quot;TaxonomyMappings&quot;:{&quot;UI7ff0c5aeb33f4ced93ab18d7632627e6&quot;:{&quot;DocumentTypeMappings&quot;:{&quot;Financial.Incoming.Invoice&quot;:{&quot;FieldMappings&quot;:{&quot;Financial.Incoming.Invoice.Items&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.Items.ItemDescription&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.ItemDescription&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.Items.Quantity&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.Quantity&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.Items.UnitPrice&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.UnitPrice&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.Items.LineTotal&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Items.LineTotal&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.Name&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Name&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.Date&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.Date&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true},&quot;Financial.Incoming.Invoice.InvoiceNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Financial.Incoming.Invoice.InvoiceNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:true}},&quot;ExtractorDocumentTypeId&quot;:null},&quot;IRS.Forms.Form1040x&quot;:{&quot;FieldMappings&quot;:{&quot;IRS.Forms.Form1040x.Return2019&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2019&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Return2018&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2018&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Return2017&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2017&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Return2016&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Return2016&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FirstName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FirstName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.LastName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.LastName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.SocialSecurityNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SocialSecurityNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.SpousesFirstName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesFirstName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.SpousesLastName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesLastName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.SpousesSocialSecurityNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.SpousesSocialSecurityNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.AddressLine1&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.AddressLine1&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.ApartmentNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.ApartmentNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.PhoneNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.PhoneNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.CityTownZip&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.CityTownZip&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusSingle&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusSingle&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingJointly&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingJointly&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingSeparately&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusMarriedFilingSeparately&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusQualifyingWidower&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusQualifyingWidower&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.FilingStatusHeadOfHousehold&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.FilingStatusHeadOfHousehold&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.FirstLastName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.FirstLastName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.SocialSecurityNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.SocialSecurityNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.RelationshipToYou&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.RelationshipToYou&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.ChildTaxCredit&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.ChildTaxCredit&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Dependents.CreditForOtherDependents&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Dependents.CreditForOtherDependents&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Signature&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Signature&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;IRS.Forms.Form1040x.Date&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;IRS.Forms.Form1040x.Date&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false}},&quot;ExtractorDocumentTypeId&quot;:null},&quot;Insurance.Reports.VehicleDamageReport&quot;:{&quot;FieldMappings&quot;:{&quot;Insurance.Reports.VehicleDamageReport.RegistrationNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.RegistrationNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Insurance.Reports.VehicleDamageReport.InspectorName&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.InspectorName&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Insurance.Reports.VehicleDamageReport.VehicleLicenseNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.VehicleLicenseNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Insurance.Reports.VehicleDamageReport.DrivingLicenseNumber&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.DrivingLicenseNumber&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false},&quot;Insurance.Reports.VehicleDamageReport.CostOfDamage&quot;:{&quot;OriginalTaxonomyFieldId&quot;:&quot;Insurance.Reports.VehicleDamageReport.CostOfDamage&quot;,&quot;ExtractorTaxonomyFieldId&quot;:null,&quot;ShouldExtract&quot;:false}},&quot;ExtractorDocumentTypeId&quot;:null}}}},&quot;ExtractorMinimumConfidence&quot;:{&quot;UI7ff0c5aeb33f4ced93ab18d7632627e6&quot;:&quot;0&quot;},&quot;ExtractorsAliases&quot;:{},&quot;DocumentTypeOptionsByExtractor&quot;:{&quot;UI7ff0c5aeb33f4ced93ab18d7632627e6&quot;:[]}}">
+                        <p9:TrainExtractorsScope.Trainables>
+                          <p8:MachineLearningExtractorTrainer AvailableDatasets="{x:Null}" AvailableMLSkills="{x:Null}" AvailableProjects="{x:Null}" Configuration="{x:Null}" Endpoint="{x:Null}" PublicDatasetApiKey="{x:Null}" PublicDatasetEndpoint="{x:Null}" SelectedDataset="{x:Null}" SelectedMLSkill="{x:Null}" SelectedProject="{x:Null}" DisplayName="Machine Learning Extractor Trainer" sap:VirtualizedContainerService.HintSize="382,366.6666666666667" sap2010:WorkflowViewState.IdRef="MachineLearningExtractorTrainer_2" OutputFolder="OutputExtractionDataML" PersistenceId="UI7ff0c5aeb33f4ced93ab18d7632627e6" RetryOnFailure="True" Timeout="100000">
+                            <p8:MachineLearningExtractorTrainer.DocumentObjectModel>
+                              <InArgument x:TypeArguments="p3:Document">
+                                <DelegateArgumentValue x:TypeArguments="p3:Document">
+                                  <DelegateInArgument x:TypeArguments="p3:Document" Name="DocumentObjectModel" />
+                                </DelegateArgumentValue>
+                              </InArgument>
+                            </p8:MachineLearningExtractorTrainer.DocumentObjectModel>
+                            <p8:MachineLearningExtractorTrainer.DocumentPath>
+                              <InArgument x:TypeArguments="x:String">
+                                <DelegateArgumentValue x:TypeArguments="x:String">
+                                  <DelegateInArgument x:TypeArguments="x:String" Name="DocumentPath" />
+                                </DelegateArgumentValue>
+                              </InArgument>
+                            </p8:MachineLearningExtractorTrainer.DocumentPath>
+                            <p8:MachineLearningExtractorTrainer.DocumentText>
+                              <InArgument x:TypeArguments="x:String">
+                                <DelegateArgumentValue x:TypeArguments="x:String">
+                                  <DelegateInArgument x:TypeArguments="x:String" Name="DocumentText" />
+                                </DelegateArgumentValue>
+                              </InArgument>
+                            </p8:MachineLearningExtractorTrainer.DocumentText>
+                            <p8:MachineLearningExtractorTrainer.HumanValidatedData>
+                              <InArgument x:TypeArguments="p5:ExtractionResult[]">
+                                <DelegateArgumentValue x:TypeArguments="p5:ExtractionResult[]">
+                                  <DelegateInArgument x:TypeArguments="p5:ExtractionResult[]" Name="HumanValidatedData" />
+                                </DelegateArgumentValue>
+                              </InArgument>
+                            </p8:MachineLearningExtractorTrainer.HumanValidatedData>
+                          </p8:MachineLearningExtractorTrainer>
+                        </p9:TrainExtractorsScope.Trainables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                      </p9:TrainExtractorsScope>
+                    </Sequence>
+                  </Sequence>
+                </TryCatch.Try>
+                <TryCatch.Catches>
+                  <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+                    <ActivityAction x:TypeArguments="s:Exception">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="484,285.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="x:String" Name="ExceptionInfo" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign sap:VirtualizedContainerService.HintSize="450,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_3">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Boolean">[ValidationStationError]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign sap:VirtualizedContainerService.HintSize="450,108" sap2010:WorkflowViewState.IdRef="Assign_4">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[ExceptionInfo]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </ActivityAction>
+                  </Catch>
+                </TryCatch.Catches>
+                <TryCatch.Finally>
+                  <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="484,90.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </Sequence>
+                </TryCatch.Finally>
+              </TryCatch>
+              <Assign sap:VirtualizedContainerService.HintSize="1336.6666666666667,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_2">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="p5:ExtractionResult">[ExtractionResults]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="p5:ExtractionResult">[ValidateExtractionResults]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1336.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_9" Level="Info" Message="[&quot;Export Extraction and write to spreadsheet&quot;]" />
+              <If Condition="[ValidationStationError = False]" sap:VirtualizedContainerService.HintSize="1336.6666666666667,962.6666666666666" sap2010:WorkflowViewState.IdRef="If_2">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <If.Then>
+                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,595.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <p6:ExportExtractionResults DataSet="[OutputDS]" DisplayName="Export Extraction Results" ExtractionResult="[ExtractionResults]" sap:VirtualizedContainerService.HintSize="452,214" sap2010:WorkflowViewState.IdRef="ExportExtractionResults_1" IncludeConfidence="False" IncludeOCRConfidence="False" />
+                    <ui:ForEach x:TypeArguments="sd2:DataTable" CurrentIndex="{x:Null}" DisplayName="For Each OutputDT" sap:VirtualizedContainerService.HintSize="452,321.3333333333333" sap2010:WorkflowViewState.IdRef="ForEach`1_2" Values="[OutputDS.Tables]">
+                      <ui:ForEach.Body>
+                        <ActivityAction x:TypeArguments="sd2:DataTable">
+                          <ActivityAction.Argument>
+                            <DelegateInArgument x:TypeArguments="sd2:DataTable" Name="OutputDT" />
+                          </ActivityAction.Argument>
+                          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,198.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                            <ui:WriteRange WorkbookPathResource="{x:Null}" DataTable="[OutputDT]" DisplayName="Write Range Workbook" sap:VirtualizedContainerService.HintSize="416,138.66666666666666" sap2010:WorkflowViewState.IdRef="WriteRange_1" SheetName="[OutputDT.TableName]" WorkbookPath="Output\ExtractionData.xlsx">
+                              <ui:WriteRange.StartingCell>
+                                <InArgument x:TypeArguments="x:String">
+                                  <Literal x:TypeArguments="x:String" Value="" />
+                                </InArgument>
+                              </ui:WriteRange.StartingCell>
+                            </ui:WriteRange>
+                          </Sequence>
+                        </ActivityAction>
+                      </ui:ForEach.Body>
+                    </ui:ForEach>
+                  </Sequence>
+                </If.Then>
+                <If.Else>
+                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,167.33333333333334" sap2010:WorkflowViewState.IdRef="LogMessage_2" Level="Info" Message="[&quot;The validation of document failed&quot; + DocumentPath]" />
+                  </Sequence>
+                </If.Else>
+              </If>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1336.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_14" Level="Info" Message="[&quot;Validate the classification results&quot;]">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:LogMessage>
+              <p2:PresentClassificationStation AutomaticClassificationResults="[ClassificationResult]" DisplayName="Present Classification Station" DocumentObjectModel="[DocumentObejModel]" DocumentPath="[DocumentPath]" DocumentText="[DocumentText]" EnablePageReorderging="False" sap:VirtualizedContainerService.HintSize="1336.6666666666667,414" sap2010:WorkflowViewState.IdRef="PresentClassificationStation_1" Taxonomy="[DocTaxonomy]" ValidatedClassificationResults="[ValidateClassificationResults]">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </p2:PresentClassificationStation>
+              <Assign sap2010:Annotation.AnnotationText="Use the validated data to train the classifier&#xA;using Train Classifiers Scope and Intelligent Keyword Classifier Trainer" DisplayName="Update the Classification Result" sap:VirtualizedContainerService.HintSize="1336.6666666666667,178.66666666666666" sap2010:WorkflowViewState.IdRef="Assign_1">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="p5:ClassificationResult[]">[ClassificationResult]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="p5:ClassificationResult[]">[ValidateClassificationResults]</InArgument>
+                </Assign.Value>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Assign>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="1336.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_6" Level="Info" Message="[&quot;Classifier Training&quot;]">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:LogMessage>
+              <p9:TrainClassifiersScope HumanValidatedData="{x:Null}" DisplayName="Train Classifiers Scope" DocumentObjectModel="[DocumentObejModel]" DocumentPath="[DocumentPath]" DocumentText="[DocumentText]" sap:VirtualizedContainerService.HintSize="1336.6666666666667,398.6666666666667" HumanValidatedClassificationData="[ClassificationResult]" sap2010:WorkflowViewState.IdRef="TrainClassifiersScope_1" Taxonomy="[DocTaxonomy]" TaxonomyConfiguration="{}{&quot;TaxonomyMappings&quot;:{&quot;UId24d841efe8d4f048decd685bbcefba4&quot;:{&quot;DocumentTypeMappings&quot;:{&quot;Financial.Incoming.Invoice&quot;:{&quot;OriginalDocumentTypeId&quot;:&quot;Financial.Incoming.Invoice&quot;,&quot;ClassifierDocumentTypeId&quot;:null,&quot;IsDocumentTypeIdMapped&quot;:false},&quot;IRS.Forms.Form1040x&quot;:{&quot;OriginalDocumentTypeId&quot;:&quot;IRS.Forms.Form1040x&quot;,&quot;ClassifierDocumentTypeId&quot;:null,&quot;IsDocumentTypeIdMapped&quot;:true},&quot;Insurance.Reports.VehicleDamageReport&quot;:{&quot;OriginalDocumentTypeId&quot;:&quot;Insurance.Reports.VehicleDamageReport&quot;,&quot;ClassifierDocumentTypeId&quot;:null,&quot;IsDocumentTypeIdMapped&quot;:true}}}},&quot;ClassifierMinimumConfidence&quot;:{&quot;UId24d841efe8d4f048decd685bbcefba4&quot;:&quot;0&quot;},&quot;DocumentTypesByPersistenceId&quot;:{&quot;UId24d841efe8d4f048decd685bbcefba4&quot;:[]}}">
+                <p9:TrainClassifiersScope.Trainables>
+                  <p9:IntelligentKeywordClassifierTrainer LearningData="{x:Null}" PredictionId="{x:Null}" DisplayName="Intelligent Keyword Classifier Trainer" sap:VirtualizedContainerService.HintSize="382,116" sap2010:WorkflowViewState.IdRef="IntelligentKeywordClassifierTrainer_1" LearningFilePath="DocumentProcessing\taxonomy_ExtractionData.json" PersistenceId="UId24d841efe8d4f048decd685bbcefba4">
+                    <p9:IntelligentKeywordClassifierTrainer.DocumentObjectModel>
+                      <InArgument x:TypeArguments="p3:Document">
+                        <DelegateArgumentValue x:TypeArguments="p3:Document">
+                          <DelegateInArgument x:TypeArguments="p3:Document" Name="DocumentObjectModel" />
+                        </DelegateArgumentValue>
+                      </InArgument>
+                    </p9:IntelligentKeywordClassifierTrainer.DocumentObjectModel>
+                    <p9:IntelligentKeywordClassifierTrainer.DocumentPath>
+                      <InArgument x:TypeArguments="x:String">
+                        <DelegateArgumentValue x:TypeArguments="x:String">
+                          <DelegateInArgument x:TypeArguments="x:String" Name="DocumentPath" />
+                        </DelegateArgumentValue>
+                      </InArgument>
+                    </p9:IntelligentKeywordClassifierTrainer.DocumentPath>
+                    <p9:IntelligentKeywordClassifierTrainer.DocumentText>
+                      <InArgument x:TypeArguments="x:String">
+                        <DelegateArgumentValue x:TypeArguments="x:String">
+                          <DelegateInArgument x:TypeArguments="x:String" Name="DocumentText" />
+                        </DelegateArgumentValue>
+                      </InArgument>
+                    </p9:IntelligentKeywordClassifierTrainer.DocumentText>
+                    <p9:IntelligentKeywordClassifierTrainer.HumanValidatedData>
+                      <InArgument x:TypeArguments="p5:ExtractionResult[]">
+                        <DelegateArgumentValue x:TypeArguments="p5:ExtractionResult[]">
+                          <DelegateInArgument x:TypeArguments="p5:ExtractionResult[]" Name="HumanValidatedData" />
+                        </DelegateArgumentValue>
+                      </InArgument>
+                    </p9:IntelligentKeywordClassifierTrainer.HumanValidatedData>
+                  </p9:IntelligentKeywordClassifierTrainer>
+                </p9:TrainClassifiersScope.Trainables>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </p9:TrainClassifiersScope>
+            </Sequence>
+          </ActivityAction>
+        </ui:ForEach.Body>
+      </ui:ForEach>
+    </Sequence>
+  </Sequence>
+</Activity>
